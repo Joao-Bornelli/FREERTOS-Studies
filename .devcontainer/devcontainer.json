@@ -1,21 +1,35 @@
 {
-	"name": "ESP-IDF QEMU",
-	"build": {
-		"dockerfile": "Dockerfile"
-	},
-	"customizations": {
-		"vscode": {
-			"settings": {
-				"terminal.integrated.defaultProfile.linux": "bash",
-				"idf.espIdfPath": "/opt/esp/idf",
-				"idf.toolsPath": "/opt/esp",
-				"idf.gitPath": "/usr/bin/git"
-			},
-			"extensions": [
-				"espressif.esp-idf-extension",
-				"espressif.esp-idf-web"
-			]
-		}
-	},
-	"runArgs": ["--privileged"]
+    "name": "ESP-IDF QEMU",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    // VAI MONTAR O SOCKET SSH DO SEU HOST (PC PRINCIPAL)
+    "mounts": [
+        "source=${env:SSH_AUTH_SOCK},target=/tmp/ssh-agent,type=bind,consistency=cached"
+    ],
+    // VAI DIZER AO CONTAINER ONDE ENCONTRAR O SOCKET MONTADO
+    "containerEnv": {
+        "SSH_AUTH_SOCK": "/tmp/ssh-agent"
+    },
+    // RECOMENDAÇÃO: NÃO USAR 'root'
+    // "remoteUser": "vscode",
+    
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "idf.espIdfPath": "/opt/esp/idf",
+                "idf.toolsPath": "/opt/esp",
+                "idf.gitPath": "/usr/bin/git",
+                
+                // GARANTE QUE O VS CODE TENTE O FORWARDING
+                "remote.SSH.enableAgentForwarding": true 
+            },
+            "extensions": [
+                "espressif.esp-idf-extension",
+                "espressif.esp-idf-web"
+            ]
+        }
+    },
+    "runArgs": ["--privileged"]
 }
