@@ -1,0 +1,2 @@
+source /workspaces/HelloWorld/build/bootloader/gdbinit/symbols
+source /workspaces/HelloWorld/build/bootloader/gdbinit/connect

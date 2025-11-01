@@ -1,0 +1,2 @@
+source /workspaces/HelloWorld/build/gdbinit/symbols
+source /workspaces/HelloWorld/build/gdbinit/connect
