@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "HelloWorld",
-    "project_version":    "1",
+    "project_version":    "76d7877-dirty",
     "project_path":       "/workspaces/HelloWorld",
     "idf_path":           "/opt/esp/idf",
     "build_dir":          "/workspaces/HelloWorld/build",
